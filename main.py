@@ -63,7 +63,7 @@ async def vehicle_info(req: VehicleRequest):
             },
         )
 
-    # 2. Call THEIR webhook. Distinguish two failure modes the assignment
+    # 2. Call THEIR webhook. Distinguish two failure modes
     #    asks for: 'API not responding' vs 'vehicle not found'.
     try:
         async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
