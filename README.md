@@ -11,6 +11,11 @@ Insait flow  →  THIS API  →  Provided webhook (stub)
 
 The service is stateless: it does not store vehicles or customer data.
 
+**Deployed URL:**
+- Base URL: https://vehicle-info-api-715473260067.me-west1.run.app
+- Endpoint: POST /vehicle-info
+- Interactive docs (try it in the browser): https://vehicle-info-api-715473260067.me-west1.run.app/docs
+
 ## Endpoints
 
 ### `GET /`
@@ -102,6 +107,18 @@ gcloud run deploy vehicle-info-api \
 Cloud Run uses the `Dockerfile` in this repo (python:3.11-slim, uvicorn on
 `0.0.0.0:8080`). After deploy, hit the printed URL with the same curl
 commands above to confirm.
+
+Live URL: `https://vehicle-info-api-715473260067.me-west1.run.app`
+
+```
+# health
+curl https://vehicle-info-api-715473260067.me-west1.run.app/
+
+# success
+curl -X POST https://vehicle-info-api-715473260067.me-west1.run.app/vehicle-info \
+  -H "Content-Type: application/json" \
+  -d '{"license_plate":"12345678"}'
+```
 
 ## Wiring into the Insait flow (Part B)
 
